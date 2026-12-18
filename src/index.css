@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ---------- Brand: blue + orange on a clean light theme ---------- */
+@theme {
+  --color-ink: #0b0d2b;
+  --color-mist: #f4f6ff;
+  --color-mist-2: #e8ecff;
+  --color-hive-blue: #1808dc;
+  --color-hive-sky: #5a6bff;
+  --color-hive-orange: #f36f0a;
+  --color-hive-amber: #ffa24a;
+  --color-hive-deep: #d45a00;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-orbit: orbit 8s linear infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    50% { transform: translateY(-14px) rotate(4deg); }
+  }
+  @keyframes drift {
+    to { transform: translate3d(60px, -40px, 0) scale(1.15); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* ---------- Base ---------- */
+html { overflow-x: clip; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+:focus-visible { outline: 3px solid var(--color-hive-orange); outline-offset: 3px; }
+::selection { background: var(--color-hive-orange); color: #fff; }
+
+/* ---------- Helpers ---------- */
+.text-grad {
+  background: linear-gradient(100deg, #ff9a3c 0%, #f36f0a 55%, #e5530a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(24, 8, 220, .22);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(24,8,220,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24,8,220,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+}
+
+/* white card with a soft blue shadow */
+.card {
+  background: #fff;
+  border: 1px solid rgb(11 13 43 / .08);
+  box-shadow: 0 1px 2px rgb(11 13 43 / .04), 0 22px 50px -28px rgb(24 8 220 / .28);
+}
+
+/* cursor spotlight inside a card (position set from JS) */
+.spot { position: relative; }
+.spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(243,111,10,.10), transparent 60%);
+  opacity: 0; transition: opacity .35s;
+}
+.spot:hover::after { opacity: 1; }
+
+/* animated gradient border that appears on hover */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.glow-border::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 55%, #f36f0a 75%, #1808dc 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .4s; animation: spin-a 5s linear infinite;
+}
+.glow-border:hover::before { opacity: 1; }
+@keyframes spin-a { to { --a: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
