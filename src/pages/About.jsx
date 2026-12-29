@@ -3,54 +3,43 @@ import Art from '../components/Art'
 import Why from '../components/Why'
 import Approach from '../components/Approach'
 import CtaBand from '../components/CtaBand'
-import { Counter, Reveal, SectionHead, Spot } from '../components/Fx'
+import { Counter, Reveal, Words } from '../components/Fx'
 import { services, site } from '../data/site'
 
 export default function About() {
+  const stats = [
+    { n: <Counter to={services.length} />, l: 'Core services' },
+    { n: <Counter to={3} />, l: 'Step process' },
+    { n: site.founded, l: 'Year founded' },
+  ]
+
   return (
     <>
-      <PageHeader crumb="About" art="team" title="We are a team that builds _digital _products." text="AmiHive Software Solutions helps businesses grow with modern, reliable and secure software." />
+      <PageHeader crumb="About" art="team" title="We build _digital _products." text="Modern, reliable and secure software for growing businesses." />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 lg:grid-cols-2">
-        <div>
-          <SectionHead eyebrow="Our story" title="Software with a _local heart and a global standard" />
-          <Reveal delay={0.1}>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/65">
-              <p>
-                {site.fullName} is based in {site.address.replace(', India', '')}. Since {site.founded} we have helped growing businesses launch websites, apps and automation that work from day one.
-              </p>
-              <p>
-                We care about clean engineering, honest communication and delivering on time. Whether you need a new online store, an AI workflow or a brand refresh, we plan it with you and build it end to end.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="relative">
-            <div className="aspect-[400/260] overflow-hidden rounded-3xl border-[6px] border-white shadow-[0_40px_90px_-34px_rgba(24,8,220,.5)]"><Art kind="code" /></div>
-            <div className="absolute -bottom-8 -left-4 w-[48%] animate-float overflow-hidden rounded-2xl border-[5px] border-white shadow-2xl sm:-left-8">
-              <div className="aspect-[400/260]"><Art kind="mobile" /></div>
-            </div>
+      <section className="grid grid-cols-3 gap-3 bg-white px-4 py-8 text-center lg:px-10">
+        {stats.map((s) => (
+          <div key={s.l} className="card rounded-2xl p-5">
+            <p className="font-display text-4xl font-semibold text-grad">{s.n}</p>
+            <p className="mt-1 text-sm font-semibold text-ink">{s.l}</p>
           </div>
-        </Reveal>
+        ))}
       </section>
 
-      <section className="bg-mist py-20">
-        <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-3">
-          {[
-            { n: services.length, l: 'Core services', t: 'From AI to SEO under one roof.' },
-            { n: 3, l: 'Step process', t: 'Understand, build, launch and support.' },
-            { n: Number(site.founded), l: 'Year founded', t: 'Young, fast and focused.', plain: true },
-          ].map((s, i) => (
-            <Reveal key={s.l} delay={i * 0.1}>
-              <Spot className="h-full rounded-3xl p-8">
-                <p className="font-display text-6xl font-semibold text-grad">{s.plain ? s.n : <Counter to={s.n} />}</p>
-                <p className="mt-3 font-display text-xl font-semibold text-ink">{s.l}</p>
-                <p className="mt-1 text-ink/55">{s.t}</p>
-              </Spot>
-            </Reveal>
-          ))}
+      <section className="grid items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:px-10">
+        <div>
+          <Words text="Local roots, _global _standard." className="font-display text-[clamp(1.6rem,2.4vw,2.5rem)] font-semibold tracking-tight text-ink" />
+          <Reveal>
+            <p className="mt-4 leading-relaxed text-ink/65">
+              {site.fullName} is based in {site.address.replace(', India', '')}. Since {site.founded} we have helped businesses launch websites, apps and automation.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink/65">
+              We care about clean engineering, honest communication and on-time delivery.
+            </p>
+          </Reveal>
+        </div>
+        <div className="aspect-[16/9] overflow-hidden rounded-3xl">
+          <Art kind="code" />
         </div>
       </section>
 

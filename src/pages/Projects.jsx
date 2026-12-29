@@ -1,55 +1,53 @@
 import PageHeader from '../components/PageHeader'
-import Icon from '../components/Icon'
 import { Media } from '../components/Art'
 import CtaBand from '../components/CtaBand'
-import { Reveal, SectionHead, Tilt } from '../components/Fx'
-import { gallery, projects } from '../data/site'
+import { Words } from '../components/Fx'
 
-// 3-column bento, 12 cells, no gaps: 2x2 + 1 + 1 + 2x1 + 1 + 1 + 2x1
-const spans = ['md:col-span-2 md:row-span-2', '', '', 'md:col-span-2', '', '', 'md:col-span-2']
+const u = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`
+
+const groups = [
+  {
+    name: 'Business management solutions',
+    items: [
+      ['Inventory Management Software', 'Manage stock, purchases, suppliers, product movement and inventory reports.', 'photo-1586528116311-ad8dd3c8310d'],
+      ['Billing Software', 'Simplify billing, invoicing, barcode scanning, payments, accounts and business reports.', 'photo-1556742111-a301076d9d18'],
+      ['Shop Management Software', 'Manage shop operations, sales, employees, stock and daily business activities.', 'photo-1441986300917-64674bd600d8'],
+      ['HRMS', 'Manage employees, attendance, leave, payroll and HR operations.', 'photo-1521737604893-d14cc237f11d'],
+    ],
+  },
+  {
+    name: 'Digital and industry solutions',
+    items: [
+      ['E-Commerce Platform', 'Build and manage online stores, products, orders, customers and payments.', 'photo-1563013544-824ae1b704d3'],
+      ['School ERP', 'Manage admissions, students, teachers, attendance, examinations, fees and school administration.', 'photo-1503676260728-1c00da094a0b'],
+      ['Clinical Management Software', 'Manage patient registrations, appointments, consultations, billing and clinic operations.', 'photo-1519494026892-80bbd2d6fd0d'],
+      ['Construction Management Software', 'Manage projects, site activities, materials, labour, expenses and project progress.', 'photo-1504307651254-35680f356dfd'],
+    ],
+  },
+]
 
 export default function Projects() {
   return (
     <>
-      <PageHeader crumb="Projects" art="dash" title="Projects that show what we _can _build." text="A selection of platforms, dashboards and apps designed and developed by the AmiHive team." />
-
-      <section className="mx-auto max-w-6xl space-y-20 px-5 py-10">
-        {projects.map((p, i) => (
-          <div key={p.title} className="grid items-center gap-10 lg:grid-cols-2">
-            <Reveal className={i % 2 ? 'lg:order-2' : ''}>
-              <Tilt>
-                <div className="aspect-[400/260] overflow-hidden rounded-3xl border-[6px] border-white shadow-[0_40px_90px_-36px_rgba(24,8,220,.5)]"><Media item={p} /></div>
-              </Tilt>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <span className="font-display text-7xl font-bold text-outline">{String(i + 1).padStart(2, '0')}</span>
-              <span className="ml-3 rounded-full bg-hive-orange/12 px-3 py-1 text-xs font-semibold text-hive-deep">{p.tag}</span>
-              <h3 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">{p.title}</h3>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/65">{p.text}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-hive-blue">Case study <Icon name="upright" className="size-4" /></span>
-            </Reveal>
-          </div>
-        ))}
-      </section>
-
-      <section className="mt-16 bg-mist py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionHead eyebrow="Project gallery" title="A closer look at our _craft" center />
-          <div className="mt-14 grid gap-5 md:auto-rows-[230px] md:grid-cols-3">
-            {gallery.map((g, i) => (
-              <Reveal key={g.title} delay={(i % 3) * 0.08} className={`${spans[i]} h-64 md:h-auto`}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_24px_50px_-28px_rgba(24,8,220,.45)]">
-                  <div className="h-full transition-transform duration-700 group-hover:scale-110"><Media item={g} /></div>
-                  <div className="absolute inset-0 flex items-end bg-linear-to-t from-ink/80 via-transparent to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="font-display text-lg font-semibold text-white">{g.title}</span>
-                  </div>
+      <PageHeader crumb="Our Innovations" art="dash" title="Software we _have _built." text="Real-time solutions for business and industry." />
+      {groups.map((g) => (
+        <section key={g.name} className="w-full px-4 py-10 lg:px-10">
+          <Words text={g.name} className="font-display text-2xl font-semibold text-ink" />
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {g.items.map(([title, text, id]) => (
+              <div key={title} className="card group overflow-hidden rounded-3xl">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <div className="h-full transition-transform duration-700 group-hover:scale-110"><Media item={{ title, image: u(id) }} /></div>
                 </div>
-              </Reveal>
+                <div className="p-5">
+                  <h3 className="font-display text-base font-semibold text-ink">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/60">{text}</p>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-
+        </section>
+      ))}
       <CtaBand />
     </>
   )

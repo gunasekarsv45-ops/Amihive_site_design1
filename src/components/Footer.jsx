@@ -1,84 +1,60 @@
 import { Link } from 'react-router-dom'
-import Logo from './Logo'
-import Icon from './Icon'
-import Button from './Button'
-import { toTop } from './Fx'
-import { navLinks, services, site } from '../data/site'
+import { LogoMark } from './Logo'
+import { site } from '../data/site'
 
-const head = 'mb-5 font-display text-sm font-semibold uppercase tracking-widest text-ink'
-const link = 'group inline-flex items-center gap-2 text-ink/60 transition hover:text-hive-orange'
+const quick = [['Home', '/'], ['About Us', '/about'], ['Services', '/services'], ['Our Innovations', '/projects'], ['Contact', '/contact']]
+const offer = ['Web Development', 'Mobile App Development', 'AI & Automation', 'UI / UX Design', 'Cloud Solutions']
+const social = [
+  ['Facebook', '#', 'M14 8h3V4h-3c-3 0-4 2-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8Z'],
+  ['Instagram', '#', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'],
+  ['X', '#', 'M3 3h5l4.5 6L18 3h3l-7 8 7 10h-5l-4.7-6.500L6 21H3l7-8.500Z'],
+  ['LinkedIn', '#', 'M4 9h4v12H4ZM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h4v2c1-3 7-3 7 2v8h-4v-7c0-3-3-2-3 0v7h-4Z'],
+]
+const head = 'mb-4 font-display font-semibold text-white'
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-white">
-      <div className="h-1 w-full bg-linear-to-r from-hive-blue via-hive-orange to-hive-amber" />
-      <div className="pointer-events-none absolute -left-24 top-10 size-[380px] rounded-full bg-hive-blue/10 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 size-[360px] rounded-full bg-hive-orange/15 blur-[110px]" />
-
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.35fr_.7fr_1fr_1.15fr]">
+    <footer className="w-full border-t-2 border-hive-orange bg-[#0b0c12] px-4 py-12 text-white/60 lg:px-10">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo />
-          <p className="mt-5 max-w-xs leading-relaxed text-ink/60">
-            Custom software, AI automation, web and mobile apps for growing businesses. Built in Tamil Nadu.
-          </p>
-          <a href={`mailto:${site.email}`} className="mt-6 inline-flex items-center gap-2 rounded-full bg-hive-blue/8 px-4 py-2.5 text-sm font-semibold text-hive-blue transition hover:bg-hive-blue hover:text-white">
-            <Icon name="mail" className="size-4" /> {site.email}
-          </a>
-        </div>
-
-        <div>
-          <h4 className={head}>Explore</h4>
-          <ul className="space-y-3">
-            {navLinks.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className={link}>
-                  <span className="h-px w-0 bg-hive-orange transition-all duration-300 group-hover:w-3" />
-                  {l.label}
-                </Link>
-              </li>
+          <div className="flex items-center gap-3">
+            <LogoMark className="size-12" />
+            <div>
+              <p className="font-display text-2xl font-bold text-white">AmiHive</p>
+              <p className="text-sm">Software Solutions</p>
+            </div>
+          </div>
+          <p className="mb-3 mt-6 font-semibold text-hive-orange">Connect with Us</p>
+          <div className="flex gap-3">
+            {social.map(([name, href, path]) => (
+              <a key={name} href={href} aria-label={name} className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:-translate-y-1 hover:bg-hive-orange">
+                <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d={path} /></svg>
+              </a>
             ))}
+          </div>
+        </div>
+        <div>
+          <h4 className={head}>Quick Links</h4>
+          <ul className="space-y-3">
+            {quick.map(([label, to]) => <li key={to}><Link to={to} className="hover:text-hive-orange">{label}</Link></li>)}
           </ul>
         </div>
-
         <div>
           <h4 className={head}>Services</h4>
           <ul className="space-y-3">
-            {services.slice(0, 6).map((s) => (
-              <li key={s.title}>
-                <Link to="/services" className={link}>
-                  <span className="h-px w-0 bg-hive-orange transition-all duration-300 group-hover:w-3" />
-                  {s.title}
-                </Link>
-              </li>
-            ))}
+            {offer.map((o) => <li key={o}><Link to="/services" className="hover:text-hive-orange">{o}</Link></li>)}
           </ul>
         </div>
-
         <div>
           <h4 className={head}>Contact</h4>
-          <div className="rounded-3xl bg-mist p-6 ring-1 ring-ink/5">
-            <ul className="space-y-4 text-sm text-ink/70">
-              <li className="flex gap-3"><Icon name="pin" className="mt-0.5 size-5 shrink-0 text-hive-orange" />{site.address}</li>
-              <li className="flex gap-3"><Icon name="phone" className="mt-0.5 size-5 shrink-0 text-hive-orange" /><a href={`tel:${site.phone.replace(/\s/g, '')}`} className="font-semibold hover:text-hive-blue">{site.phone}</a></li>
-            </ul>
-            <Button href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="mt-5 w-full py-3!" arrow={false}>
-              <Icon name="chat" className="size-4" /> Chat on WhatsApp
-            </Button>
-          </div>
+          <ul className="space-y-3">
+            <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>Phone: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
+            <li>Location: {site.address}</li>
+          </ul>
         </div>
       </div>
-
-      <div className="relative mx-auto max-w-6xl px-5">
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-ink/10 py-6 text-sm text-ink/50 sm:flex-row">
-          <p>{site.copyright}</p>
-          <button onClick={() => toTop()} className="group inline-flex items-center gap-2 font-semibold text-ink/70 transition hover:text-hive-orange">
-            Back to top
-            <span className="grid size-9 place-items-center rounded-full bg-mist-2 text-hive-blue transition group-hover:-translate-y-1 group-hover:bg-hive-orange group-hover:text-white">
-              <Icon name="arrowup" className="size-4" />
-            </span>
-          </button>
-        </div>
-      </div>
+      <p className="mt-10 border-t border-white/10 pt-6 text-center text-sm">{site.copyright}</p>
     </footer>
   )
 }

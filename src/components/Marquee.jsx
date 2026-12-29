@@ -1,17 +1,21 @@
-import Icon from './Icon'
+import { images } from '../data/site'
 
-// One scrolling row of rounded "skill" chips. Pauses when you hover it.
-export default function Marquee({ items, reverse = false, className = '' }) {
-  const row = [...items, ...items]
+const photo = {
+  'AI Automation': images.cpu, 'Web Apps': images.web, 'Mobile Apps': images.mobile,
+  'E-commerce': images.store, 'UI / UX Design': images.layout, 'Cloud Ready': images.server,
+  'Data & APIs': images.code, Cybersecurity: images.shield, 'Data Protection': images.g7,
+  'SEO Growth': images.seo, 'Digital Marketing': images.market, 'Brand Identity': images.brand,
+  Analytics: images.dash, 'Ongoing Support': images.team,
+}
+
+export default function Marquee({ items, reverse = false }) {
   return (
-    <div className={`overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] ${className}`}>
+    <div className="overflow-hidden">
       <div className={`flex w-max animate-marquee hover:[animation-play-state:paused] ${reverse ? '[animation-direction:reverse]' : ''}`}>
-        {row.map((t, i) => (
+        {[...items, ...items].map((t, i) => (
           <span key={i} className="pr-4">
-            <span className="inline-flex items-center gap-3 rounded-full border border-ink/10 bg-white py-2 pl-2 pr-5 text-sm font-semibold text-ink/80 shadow-[0_8px_24px_-14px_rgba(24,8,220,.35)]">
-              <span className={`grid size-9 place-items-center rounded-full ${i % 2 ? 'bg-hive-orange/12 text-hive-orange' : 'bg-hive-blue/10 text-hive-blue'}`}>
-                <Icon name={t.icon} className="size-[18px]" />
-              </span>
+            <span className="inline-flex items-center gap-3 rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-5 text-sm font-semibold text-ink/80">
+              <img src={photo[t.label]} alt="" className="size-11 rounded-full object-cover" />
               <span className="whitespace-nowrap">{t.label}</span>
             </span>
           </span>
